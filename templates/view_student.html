@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="view-page">
+
+    <div class="view-header">
+        <div>
+            <span class="view-label">STUDENT INFORMATION</span>
+            <h1>Student Details</h1>
+            <p>View complete information about this student.</p>
+        </div>
+
+        <a href="/dashboard" class="back-dashboard-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="student-profile-card">
+
+        <div class="student-profile-top">
+            <div class="large-student-avatar">
+                {{ student.name[0]|upper }}
+            </div>
+
+            <div>
+                <h2>{{ student.name }}</h2>
+                <span class="student-id">Student ID: #{{ student.id }}</span>
+            </div>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <h3 class="details-heading">Personal Information</h3>
+
+        <div class="student-info-grid">
+
+            <div class="info-box">
+                <span>Full Name</span>
+                <strong>{{ student.name }}</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Email Address</span>
+                <strong>{{ student.email }}</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Age</span>
+                <strong>{{ student.age }} Years</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Course</span>
+                <strong class="course-highlight">{{ student.course }}</strong>
+            </div>
+
+        </div>
+
+        <div class="profile-actions">
+            <a href="/update-student/{{ student.id }}" class="profile-edit-btn">
+                ✎ Edit Student
+            </a>
+
+            <a href="/dashboard" class="profile-back-btn">
+                Back to Students
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

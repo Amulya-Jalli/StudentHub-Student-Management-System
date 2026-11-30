@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Student - StudentHub{% endblock %}
+{% block page_heading %}Delete Student{% endblock %}
+
+{% block content %}
+<div class="page-content">
+
+    <div class="page-intro">
+        <div>
+            <h2>Delete Student</h2>
+            <p>Review the student information before deleting.</p>
+        </div>
+        <a href="/" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="delete-card">
+
+        <div class="delete-icon">!</div>
+
+        <h2>Are you sure?</h2>
+
+        <p class="delete-description">
+            You are about to permanently delete this student record.
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-student-info">
+            <div>
+                <span>Student Name</span>
+                <strong>{{ student.name }}</strong>
+            </div>
+
+            <div>
+                <span>Student ID</span>
+                <strong>#{{ student.id }}</strong>
+            </div>
+
+            <div>
+                <span>Email</span>
+                <strong>{{ student.email }}</strong>
+            </div>
+
+            <div>
+                <span>Course</span>
+                <strong>{{ student.course }}</strong>
+            </div>
+        </div>
+
+        <form action="/delete-student/{{ student.id }}" method="post"
+              class="delete-actions">
+
+            <a href="/" class="cancel-btn">Cancel</a>
+
+            <button type="submit" class="danger-btn">
+                Yes, Delete Student
+            </button>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

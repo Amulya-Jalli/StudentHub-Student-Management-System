@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="add-page">
+
+    <div class="add-header">
+        <span class="add-label">STUDENT MANAGEMENT</span>
+        <h1>Add New Student</h1>
+        <p>Enter the student information to register a new student.</p>
+    </div>
+
+    <div class="add-form-card">
+
+        <div class="add-card-heading">
+            <div class="add-icon">＋</div>
+            <div>
+                <h2>Student Registration</h2>
+                <p>Fill in all the details below</p>
+            </div>
+        </div>
+
+        {% if error %}
+        <div class="add-error">{{ error }}</div>
+        {% endif %}
+
+        <form action="/add-student" method="post">
+
+            <div class="add-field">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter student full name" required>
+            </div>
+
+            <div class="add-field">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter email address" required>
+            </div>
+
+            <div class="add-field">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age"
+                       min="1" placeholder="Enter student age" required>
+            </div>
+
+            <div class="add-field">
+                <label for="course">Course</label>
+                <input type="text" id="course" name="course"
+                       placeholder="Enter course name" required>
+            </div>
+
+            <div class="add-form-actions">
+                <button type="submit" class="save-student-btn">
+                    ✓ Save Student
+                </button>
+
+                <a href="/dashboard" class="cancel-add-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

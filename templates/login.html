@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - StudentHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-icon">🎓</div>
+
+        <h1>Welcome Back!</h1>
+        <p class="login-subtitle">Login to your StudentHub account</p>
+
+        {% if error %}
+            <p class="login-error">{{ error }}</p>
+        {% endif %}
+
+        <form action="/login" method="post">
+
+            <div class="login-field">
+                <label>Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+            </div>
+
+            <div class="login-field">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-submit">
+                Login
+            </button>
+
+        </form>
+
+        <a href="/welcome" class="login-back">
+            ← Back to Welcome Page
+        </a>
+
+        <p class="login-footer">© 2026 StudentHub</p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="edit-page">
+
+    <div class="edit-header">
+        <div>
+            <span class="edit-label">STUDENT MANAGEMENT</span>
+            <h1>Edit Student Details</h1>
+            <p>Update the student's information below.</p>
+        </div>
+
+        <a href="/dashboard" class="edit-back-btn">← Back to Dashboard</a>
+    </div>
+
+    <div class="edit-form-card">
+
+        <div class="edit-card-heading">
+            <div class="edit-icon">✎</div>
+            <div>
+                <h2>Update Student</h2>
+                <p>Student ID: #{{ student.id }}</p>
+            </div>
+        </div>
+
+        {% if error %}
+        <div class="edit-error">{{ error }}</div>
+        {% endif %}
+
+        <form action="/update-student/{{ student.id }}" method="post">
+
+            <div class="edit-field">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ student.name }}"
+                    placeholder="Enter student name"
+                    required>
+            </div>
+
+            <div class="edit-field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ student.email }}"
+                    placeholder="Enter email address"
+                    required>
+            </div>
+
+            <div class="edit-form-row">
+
+                <div class="edit-field">
+                    <label for="age">Age</label>
+                    <input
+                        type="number"
+                        id="age"
+                        name="age"
+                        value="{{ student.age }}"
+                        min="1"
+                        placeholder="Enter age"
+                        required>
+                </div>
+
+                <div class="edit-field">
+                    <label for="course">Course</label>
+                    <input
+                        type="text"
+                        id="course"
+                        name="course"
+                        value="{{ student.course }}"
+                        placeholder="Enter course"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="edit-form-actions">
+                <button type="submit" class="update-student-btn">
+                    ✓ Update Student
+                </button>
+
+                <a href="/dashboard" class="cancel-edit-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

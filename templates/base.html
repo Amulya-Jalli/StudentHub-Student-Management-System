@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body class="admin-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">S</div>
+            <div>
+                <h2>StudentHub</h2>
+                <p>Management Portal</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="/add-student" class="nav-link">＋ Add Student</a>
+            <a href="/" class="nav-link home-link">← Home</a>
+        </nav>
+
+        
+
+        <!-- Logout Button -->
+        <div class="sidebar-logout">
+            <a href="/" class="logout-btn"
+               onclick="return confirm('Are you sure you want to logout from StudentHub?');">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>
